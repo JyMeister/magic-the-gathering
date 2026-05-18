@@ -12,7 +12,7 @@ searchInput.addEventListener("keydown", (event) => {
 });
 
 
-
+// FETCH CARD DATA FROM Scryfall API
 async function searchCard() {
   const input = searchInput.value;
 
@@ -31,7 +31,6 @@ async function searchCard() {
     document.getElementById("results").innerHTML = `<p>Try Again :3</p>`;
   }
 }
-
 
 function displayCard(card) {
   const results = document.getElementById("results");
@@ -54,26 +53,41 @@ function displayCard(card) {
   const addBtn = document.getElementById("add-to-deck-btn");
   const createBtn = document.getElementById("create-deck-btn");
 
+  // TRACKS WHERE WE ARE IN THE CYCLE
+  let cycleComplete = false;
+
   addBtn.addEventListener("click", () => {
     addBtn.style.opacity = "0";
     addBtn.style.transition = "opacity 0.3s ease";
     setTimeout(() => {
       addBtn.style.display = "none";
       createBtn.style.display = "block";
+      cycleComplete = true; // CYCLE IS NOW DONE
     }, 300);
   });
 
-  // RESET WHEN MOUSE LEAVES THE CARD
+  // RESET WHEN MOUSE LEAVES
   resultCard.addEventListener("mouseleave", () => {
-    addBtn.style.display = "block";
-    addBtn.style.opacity = "1";
-    createBtn.style.display = "none"
-    addBtn.style.transition = "transparent 0.3s ease";
+    if (cycleComplete) {
+      // ONLY RESETS AFTER THE FULL CYCLE HAS COMPLETED
+      setTimeout(() => {
+        addBtn.style.display = "block";
+        addBtn.style.opacity = "1";
+      }, 300);
+      addBtn.style.transition = "opacity 0.3s ease";
+      createBtn.style.display = "none";
+      cycleComplete = false; // RESETS THE CYCLE FLAG
+    } else {
+      // CYCLE NOT COMPLETE YET JUST RESET NORMALLY
+      addBtn.style.display = "block";
+      addBtn.style.opacity = "1";
+      createBtn.style.display = "none";
+    }
   });
 }
 
 
-
+// FEATURED CARDS
 const featuredCards = ["It'll Quench Yah!", "Murder", "Serra Angel"];
 
 async function loadFeaturedCards() {
