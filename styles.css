@@ -90,7 +90,7 @@ h1, h2, h3 {
   border-radius: 8px;
 }
 
-.actions-overlay {
+.add-to-deck-overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -105,7 +105,7 @@ h1, h2, h3 {
   border-radius: 8px;
 }
 
-.result-card:hover .actions-overlay {
+.result-card:hover .add-to-deck-overlay {
   opacity: 1;
 }
 
@@ -113,7 +113,7 @@ h1, h2, h3 {
   filter: blur(2px) brightness(0.5);
 }
 
-.actions-button {
+.add-to-deck-button {
   padding: 10px 20px;
   background-color: #e94560;
   color: white;

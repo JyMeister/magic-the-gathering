@@ -44,8 +44,8 @@ function displayCard(card) {
   results.innerHTML = `
     <div class="result-card">
       <img src="${image}" alt="${card.name}" />
-      <div class="actions-overlay">
-        <button class="actions-button">Actions</button>
+      <div class="add-to-deck-overlay">
+        <button class="add-to-deck-button">Add to Deck</button>
       </div>
     </div>
   `;
