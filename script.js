@@ -40,14 +40,15 @@ function displayCard(card) {
     : card.card_faces[0].image_uris.normal;
 
   results.innerHTML = `
-    <div class="result-card">
-      <img src="${image}" alt="${card.name}" />
-      <div class="add-to-deck-overlay">
-        <button class="add-to-deck-button" id="add-to-deck-btn">Add to Deck</button>
-        <button class="create-deck-button" id="create-deck-btn">Create a Deck</button>
-      </div>
+  <div class="result-card">
+    <img src="${image}" alt="${card.name}" />
+    <div class="add-to-deck-overlay">
+      <button class="add-to-deck-button" id="add-to-deck-btn">Add to Deck</button>
+      <button class="create-deck-button" id="create-deck-btn">Create a Deck</button>
+      <button id="back-btn">Back</button>
     </div>
-  `;
+  </div>
+`;
 
   const resultCard = document.querySelector(".result-card");
   const addBtn = document.getElementById("add-to-deck-btn");
@@ -89,10 +90,35 @@ function displayCard(card) {
 createBtn.addEventListener("click", () => {
   const resultsDiv = document.getElementById("results");
   const deckForm = document.getElementById("deck-form-container");
+  const backBtn = document.getElementById("back-btn");
 
-  // SLIDE CARD LEFT AND EASE FORM IN
+  // OPEN THE FORM
   resultsDiv.classList.add("slide-left");
   deckForm.classList.add("active");
+  resultCard.classList.add("form-open");
+
+  // HIDE CREATE DECK SHOW BACK BUTTON
+  createBtn.style.display = "none";
+  backBtn.style.display = "block";
+});
+
+// BACK BUTTON CLOSES THE FORM
+const backBtn = document.getElementById("back-btn");
+backBtn.addEventListener("click", () => {
+  const resultsDiv = document.getElementById("results");
+  const deckForm = document.getElementById("deck-form-container");
+
+  // CLOSE THE FORM
+  resultsDiv.classList.remove("slide-left");
+  deckForm.classList.remove("active");
+  resultCard.classList.remove("form-open");
+
+  // RESET BUTTONS
+  createBtn.style.display = "block";
+  backBtn.style.display = "none";
+
+  // RESET CYCLE
+  cycleComplete = false;
 });
 
 // HANDLE FORM SUBMISSION

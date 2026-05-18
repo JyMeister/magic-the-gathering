@@ -247,6 +247,22 @@ h1, h2, h3 {
   background-color: #c73652;
 }
 
+/* BACK BUTTON SHOWS ON HOVER WHILE FORM IS OPEN */
+.result-card.form-open:hover .add-to-deck-overlay {
+  opacity: 1;
+}
+
+#back-btn {
+  display: none;
+  padding: 10px 20px;
+  background-color: #444444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
 .featured {
   padding: 2rem;
   text-align: center;
