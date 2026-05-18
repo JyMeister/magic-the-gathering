@@ -33,7 +33,6 @@ async function searchCard() {
 }
 
 
-
 function displayCard(card) {
   const results = document.getElementById("results");
 
@@ -45,10 +44,32 @@ function displayCard(card) {
     <div class="result-card">
       <img src="${image}" alt="${card.name}" />
       <div class="add-to-deck-overlay">
-        <button class="add-to-deck-button">Add to Deck</button>
+        <button class="add-to-deck-button" id="add-to-deck-btn">Add to Deck</button>
+        <button class="create-deck-button" id="create-deck-btn">Create a Deck</button>
       </div>
     </div>
   `;
+
+  const resultCard = document.querySelector(".result-card");
+  const addBtn = document.getElementById("add-to-deck-btn");
+  const createBtn = document.getElementById("create-deck-btn");
+
+  addBtn.addEventListener("click", () => {
+    addBtn.style.opacity = "0";
+    addBtn.style.transition = "opacity 0.3s ease";
+    setTimeout(() => {
+      addBtn.style.display = "none";
+      createBtn.style.display = "block";
+    }, 300);
+  });
+
+  // RESET WHEN MOUSE LEAVES THE CARD
+  resultCard.addEventListener("mouseleave", () => {
+    addBtn.style.display = "block";
+    addBtn.style.opacity = "1";
+    createBtn.style.display = "none"
+    addBtn.style.transition = "transparent 0.3s ease";
+  });
 }
 
 
