@@ -3,6 +3,11 @@
   src: url('fonts/CinzelMedievalSharp/MedievalSharp/MedievalSharp-Regular.ttf');
 }
 
+@font-face {
+  font-family: 'Cinzel';
+  src: url('fonts/CinzelMedievalSharp/Cinzel/Cinzel-VariableFont_wght.ttf');
+}
+
 
 * {
   margin: 0;
@@ -20,7 +25,7 @@ h1, h2, h3 {
   font-family: 'MedievalSharp', serif;
 }
 
-.navbar a {
+.navbar a, #search-button, #search-input::placeholder {
   font-family: 'Cinzel', serif;
 }
 
@@ -147,6 +152,99 @@ h1, h2, h3 {
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* WRAPPER TO HOLD CARD AND FORM SIDE BY SIDE */
+.results-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: all 0.3s ease;
+}
+
+/* CARD SLIDES LEFT WHEN FORM OPENS */
+#results {
+  transition: transform 0.3s ease;
+}
+
+#results.slide-left {
+  transform: translateX(-40px);
+}
+
+/* FORM STARTS HIDDEN */
+.deck-form-container {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+/* FORM EASES IN */
+.deck-form-container.active {
+  width: 300px;
+  opacity: 1;
+}
+
+/* FORM STYLING */
+#deck-form {
+  background-color: #16213e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 300px;
+}
+
+#deck-form h2 {
+  font-size: 20px;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+#deck-form label {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+#deck-form input[type="text"] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+/* COLOR CHECKBOXES */
+.color-options {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.color-options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+#deck-submit {
+  padding: 10px 20px;
+  background-color: #e94560;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 0.5rem;
+}
+
+#deck-submit:hover {
+  background-color: #c73652;
 }
 
 .featured {

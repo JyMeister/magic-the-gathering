@@ -84,6 +84,51 @@ function displayCard(card) {
       createBtn.style.display = "none";
     }
   });
+
+// OPEN DECK FORM WHEN CREATE DECK IS CLICKED
+createBtn.addEventListener("click", () => {
+  const resultsDiv = document.getElementById("results");
+  const deckForm = document.getElementById("deck-form-container");
+
+  // SLIDE CARD LEFT AND EASE FORM IN
+  resultsDiv.classList.add("slide-left");
+  deckForm.classList.add("active");
+});
+
+// HANDLE FORM SUBMISSION
+const deckFormEl = document.getElementById("deck-form");
+deckFormEl.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const deckName = document.getElementById("deck-name").value;
+  const deckSubname = document.getElementById("deck-subname").value;
+
+  const selectedColors = [];
+  document.querySelectorAll(".color-options input:checked").forEach((checkbox) => {
+    selectedColors.push(checkbox.value);
+  });
+
+  // VALIDATE AT LEAST ONE COLOR IS SELECTED
+  if (selectedColors.length === 0) {
+    alert("Please select at least one color.");
+    return;
+  }
+
+  // SAVE THE DECK
+  const newDeck = {
+    name: deckName,
+    subname: deckSubname,
+    colors: selectedColors,
+    cards: []
+  };
+
+  console.log("Deck Created:", newDeck);
+
+  // RESET THE FORM AND SLIDE BACK
+  deckFormEl.reset();
+  document.getElementById("results").classList.remove("slide-left");
+  document.getElementById("deck-form-container").classList.remove("active");
+});
 }
 
 

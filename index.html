@@ -26,9 +26,35 @@
     </section>
 
     <!-- THIS IS WHERE YOUR SEARCH RESULTS WILL APPEAR -->
-    <section class="results">
+<section class="results">
+    <div class="results-wrapper">
         <div id="results"></div>
-    </section>
+        <div id="deck-form-container" class="deck-form-container">
+            <form id="deck-form">
+                <h2>Create a Deck</h2>
+
+                <label for="deck-name">Deck Name *</label>
+                <input type="text" id="deck-name" placeholder="Enter deck name..." required>
+
+                <label for="deck-subname">Subname</label>
+                <input type="text" id="deck-subname" placeholder="Enter subname...">
+
+                <label>Color</label>
+                
+                <div class="color-options">
+                    <label><input type="checkbox" value="white">White</label>
+                    <label><input type="checkbox" value="blue">Blue</label>
+                    <label><input type="checkbox" value="black">Black</label>
+                    <label><input type="checkbox" value="red">Red</label>
+                    <label><input type="checkbox" value="green">Green</label>
+                    <label><input type="checkbox" value="colorless">Colorless</label>
+                </div>
+
+                <button type="submit" id="deck-submit">Create Deck</button>
+            </form>
+        </div>
+    </div>
+</section>
 
     <section class="featured">
         <h2>Featured Cards</h2>
