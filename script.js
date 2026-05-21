@@ -69,6 +69,13 @@ function displayCard(card) {
 
   // RESET WHEN MOUSE LEAVES
   resultCard.addEventListener("mouseleave", () => {
+    // DONT RESET IF FORM IS OPEN
+    if (resultCard.classList.contains("form-open")) {
+      return;
+    } else if (addBtn.onClick) {
+      cycleComplete = true; // IF WE LEFT BEFORE THE CYCLE COMPLETED, FORCE IT TO COMPLETE
+    }
+
     if (cycleComplete) {
       // ONLY RESETS AFTER THE FULL CYCLE HAS COMPLETED
       setTimeout(() => {
@@ -86,6 +93,21 @@ function displayCard(card) {
     }
   });
 
+
+
+// CHOOSE EXISTING DECK TO ADD CARD TO
+async function chooseDeck() {
+  // FETCH DECKS FROM LOCAL STORAGE OR API
+  const decks = JSON.parse(localStorage.getItem("decks")) || [];
+  // DISPLAY DECK SELECTION UI (THIS IS JUST A PLACEHOLDER)
+  const deckNames = decks.map(deck => deck.name).join("\n");
+  const selectDeck = prompt(`Select a deck to add ${card.name}:\n${deckNames}`);
+}
+
+
+
+
+
 // OPEN DECK FORM WHEN CREATE DECK IS CLICKED
 createBtn.addEventListener("click", () => {
   const resultsDiv = document.getElementById("results");
@@ -97,8 +119,9 @@ createBtn.addEventListener("click", () => {
   deckForm.classList.add("active");
   resultCard.classList.add("form-open");
 
-  // HIDE CREATE DECK SHOW BACK BUTTON
+  // HIDE CREATE DECK AND ADD TO DECK, SHOW BACK BUTTON
   createBtn.style.display = "none";
+  addBtn.style.display = "none";
   backBtn.style.display = "block";
 });
 
@@ -114,9 +137,11 @@ backBtn.addEventListener("click", () => {
   resultCard.classList.remove("form-open");
 
   // RESET BUTTONS
-  createBtn.style.display = "block";
+  createBtn.style.display = "none";
+  addBtn.style.display = "block";
   backBtn.style.display = "none";
-
+  cycleComplete = false;
+  
   // RESET CYCLE
   cycleComplete = false;
 });
@@ -154,6 +179,11 @@ deckFormEl.addEventListener("submit", (event) => {
   deckFormEl.reset();
   document.getElementById("results").classList.remove("slide-left");
   document.getElementById("deck-form-container").classList.remove("active");
+  resultCard.classList.remove("form-open");
+  createBtn.style.display = "none";
+  addBtn.style.display = "none";
+  backBtn.style.display = "block";
+  cycleComplete = true; // FORCE CYCLE COMPLETE TO PREVENT MOUSELEAVE RESET
 });
 }
 
@@ -170,9 +200,8 @@ async function loadFeaturedCards() {
     img.src = data.image_uris.normal;
     img.alt = data.name;
 
-    const card = img.closest(".card");
-    card.querySelector("h3").textContent = data.name;
-    card.querySelector("p").textContent = data.type_line;
+    document.getElementById(`featured-name-${i + 1}`).textContent = data.name;
+    document.getElementById(`featured-type-${i + 1}`).textContent = data.type_line;
   }
 }
 loadFeaturedCards();
