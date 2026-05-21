@@ -173,19 +173,27 @@ deckFormEl.addEventListener("submit", (event) => {
     cards: []
   };
 
-  console.log("Deck Created:", newDeck);
+  deckFormEl.addEventListener("submit", (event) => {
+    event.preventDefault();
+  
+    console.log("Deck Created:", newDeck);
 
-  // RESET THE FORM AND SLIDE BACK
-  deckFormEl.reset();
-  document.getElementById("results").classList.remove("slide-left");
-  document.getElementById("deck-form-container").classList.remove("active");
-  resultCard.classList.remove("form-open");
-  createBtn.style.display = "none";
-  addBtn.style.display = "none";
-  backBtn.style.display = "block";
-  cycleComplete = true; // FORCE CYCLE COMPLETE TO PREVENT MOUSELEAVE RESET
-});
-}
+    // RESET THE FORM AND SLIDE BACK
+    deckFormEl.reset();
+    document.getElementById("results").classList.remove("slide-left");
+    document.getElementById("deck-form-container").classList.remove("active");
+    resultCard.classList.remove("form-open");
+    
+    // RESET THE BUTTONS BACK TO THE ORIGINAL "Add to Deck" STATE
+    addBtn.style.display = "block";  // SHOW THE ORIGINAL BUTTON
+    addBtn.style.opacity = "1";  // RESET OPACITY IN CASE IT WAS CHANGED
+    createBtn.style.display = "none"; // HIDE 'CREATE DECK' BUTTON
+    backBtn.style.display = "none";  // HIDE 'BACK' BUTTON
+    
+    
+    cycleComplete = false; // RESET THE CYCLE FLAG
+  })})};
+
 
 
 // FEATURED CARDS
