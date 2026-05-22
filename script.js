@@ -169,18 +169,30 @@ deckFormEl.addEventListener("submit", (event) => {
     return;
   }
 
-  // SAVE THE DECK
-  const newDeck = {
-    name: deckName,
-    subname: deckSubname,
-    colors: selectedColors,
-    cards: []
-  };
+ // SAVE THE DECK
+const newDeck = {
+  name: deckName,
+  subname: deckSubname,
+  colors: selectedColors,
+  cards: []
+};
 
+// GET EXISTING DECKS FROM LOCALSTORAGE OR START WITH EMPTY ARRAY
+const existingDecks = JSON.parse(localStorage.getItem("decks")) || [];
+
+// ADD NEW DECK TO THE ARRAY
+existingDecks.push(newDeck);
+
+// SAVE BACK TO LOCALSTORAGE
+localStorage.setItem("decks", JSON.stringify(existingDecks));
+
+console.log("Deck Saved:", newDeck);
+console.log("All Decks:", existingDecks);
+
+
+// SUBMITTING THE FORM
   deckFormEl.addEventListener("submit", (event) => {
     event.preventDefault();
-  
-    console.log("Deck Created:", newDeck);
 
     // RESET THE FORM AND SLIDE BACK
     deckFormEl.reset();

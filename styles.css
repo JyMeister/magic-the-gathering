@@ -319,3 +319,76 @@ img {
   width: 250px;
   border-radius: 8px;
 }
+
+
+
+
+
+
+
+
+/* DECKS STYLES */
+
+.decks-page {
+  padding: 2rem;
+  text-align: center;
+}
+
+.decks-page h1 {
+  font-size: 32px;
+  margin-bottom: 2rem;
+}
+
+.decks-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.deck-card {
+  background-color: #16213e;
+  border-radius: 8px;
+  padding: 1.5rem;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.deck-card h2 {
+  font-size: 20px;
+}
+
+.deck-subname {
+  font-size: 14px;
+  color: #aaaaaa;
+}
+
+.deck-colors {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.deck-count {
+  font-size: 14px;
+  color: #aaaaaa;
+}
+
+.delete-deck-btn {
+  margin-top: 0.5rem;
+  padding: 8px;
+  background-color: #e94560;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete-deck-btn:hover {
+  background-color: #c73652;
+}
+
+
+
