@@ -80,12 +80,21 @@ h1, h2, h3 {
   background-color: #c73652;
 }
 
+/* Hide the entire results block on initial page load */
 .results {
-  display: flex;
+  display: none; 
   justify-content: center;
   padding: 1rem;
-  
 }
+
+/* This utility class will be added via JavaScript when a card is found */
+.results.show-results {
+  display: flex;
+  font-size: 25px;
+  font-family: 'Cinzel', serif;
+}
+
+
 
 .result-card {
   position: relative;

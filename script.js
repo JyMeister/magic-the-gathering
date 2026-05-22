@@ -15,20 +15,24 @@ searchInput.addEventListener("keydown", (event) => {
 // FETCH CARD DATA FROM Scryfall API
 async function searchCard() {
   const input = searchInput.value;
-
   try {
     const response = await fetch(`https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(input)}`);
 
     if (!response.ok) {
+      // Show the container so the user can see the error message
       document.getElementById("results").innerHTML = `<p>This Card Doesn't Exist :3</p>`;
+      document.querySelector(".results").classList.add("show-results"); 
       return;
     }
-
     const data = await response.json();
+    
+    // REVEAL THE RESULTS CONTAINER RIGHT HERE
+    document.querySelector(".results").classList.add("show-results");
+    
     displayCard(data);
-
   } catch (error) {
     document.getElementById("results").innerHTML = `<p>Try Again :3</p>`;
+    document.querySelector(".results").classList.add("show-results");
   }
 }
 
