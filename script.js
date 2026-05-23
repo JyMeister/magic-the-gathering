@@ -49,6 +49,7 @@ function displayCard(card) {
     <div class="add-to-deck-overlay">
       <button class="add-to-deck-button" id="add-to-deck-btn">Add to Deck</button>
       <button class="create-deck-button" id="create-deck-btn">Create a Deck</button>
+      <button class="choose-deck-button" id="choose-deck-btn">Choose Deck</button>
       <button id="back-btn">Back</button>
     </div>
   </div>
@@ -57,6 +58,7 @@ function displayCard(card) {
   const resultCard = document.querySelector(".result-card");
   const addBtn = document.getElementById("add-to-deck-btn");
   const createBtn = document.getElementById("create-deck-btn");
+  const chooseDeckBtn = document.getElementById("choose-deck-btn");
 
   // TRACKS WHERE WE ARE IN THE CYCLE
   let cycleComplete = false;
@@ -67,6 +69,7 @@ function displayCard(card) {
     setTimeout(() => {
       addBtn.style.display = "none";
       createBtn.style.display = "block";
+      chooseDeckBtn.style.display = "block";
       cycleComplete = true; // CYCLE IS NOW DONE
     }, 300);
   });
@@ -129,20 +132,92 @@ createBtn.addEventListener("click", () => {
   backBtn.style.display = "block";
 });
 
+// OPEN CHOOSE DECK PANEL
+chooseDeckBtn.addEventListener("click", () => {
+  const resultsDiv = document.getElementById("results");
+  const chooseDeckContainer = document.getElementById("choose-deck-container");
+  const backBtn = document.getElementById("back-btn");
+  const deckList = document.getElementById("deck-list");
+
+  // GET DECKS FROM LOCALSTORAGE
+  const decks = JSON.parse(localStorage.getItem("decks")) || [];
+
+  // BUILD THE DECK LIST
+  if (decks.length === 0) {
+    deckList.innerHTML = `<p class="no-decks-message">No decks created yet.</p>`;
+  } else {
+    deckList.innerHTML = "";
+    decks.forEach((deck, index) => {
+      const item = document.createElement("div");
+      item.classList.add("deck-list-item");
+      item.textContent = deck.name;
+      item.setAttribute("data-index", index);
+
+      // WHEN USER CLICKS A DECK
+      item.addEventListener("click", () => {
+        // ADD CARD TO THE SELECTED DECK
+        decks[index].cards.push({
+          name: card.name,
+          image: image,
+          type: card.type_line,
+          mana_cost: card.mana_cost
+        });
+
+        // SAVE UPDATED DECKS BACK TO LOCALSTORAGE
+        localStorage.setItem("decks", JSON.stringify(decks));
+
+        // CLOSE THE PANEL
+        resultsDiv.classList.remove("slide-left");
+        chooseDeckContainer.classList.remove("active");
+        resultCard.classList.remove("form-open");
+
+        // RESET BUTTONS
+        chooseDeckBtn.style.display = "none";
+        createBtn.style.display = "none";
+        addBtn.style.display = "block";
+        addBtn.style.opacity = "1";
+        backBtn.style.display = "none";
+        cycleComplete = false;
+
+        // SHOW CONFIRMATION MESSAGE
+        showConfirmation(`${card.name} added to ${decks[index].name}!`);
+      });
+
+      deckList.appendChild(item);
+    });
+  }
+
+  // SLIDE CARD LEFT AND OPEN PANEL
+  resultsDiv.classList.add("slide-left");
+  chooseDeckContainer.classList.add("active");
+  resultCard.classList.add("form-open");
+
+  // HIDE BUTTONS SHOW BACK
+  createBtn.style.display = "none";
+  chooseDeckBtn.style.display = "none";
+  addBtn.style.display = "none";
+  backBtn.style.display = "block";
+});
+
 // BACK BUTTON CLOSES THE FORM
 const backBtn = document.getElementById("back-btn");
+
 backBtn.addEventListener("click", () => {
   const resultsDiv = document.getElementById("results");
   const deckForm = document.getElementById("deck-form-container");
+  const chooseDeckContainer = document.getElementById("choose-deck-container");
 
-  // CLOSE THE FORM
+  // CLOSE BOTH PANELS
   resultsDiv.classList.remove("slide-left");
   deckForm.classList.remove("active");
+  chooseDeckContainer.classList.remove("active");
   resultCard.classList.remove("form-open");
 
   // RESET BUTTONS
   createBtn.style.display = "none";
+  chooseDeckBtn.style.display = "none";
   addBtn.style.display = "block";
+  addBtn.style.opacity = "1";
   backBtn.style.display = "none";
   cycleComplete = false;
   
@@ -210,6 +285,18 @@ console.log("All Decks:", existingDecks);
     cycleComplete = false; // RESET THE CYCLE FLAG
   })})};
 
+
+// SHOW CONFIRMATION MESSAGE
+function showConfirmation(message) {
+  const confirmation = document.getElementById("confirmation-message");
+  confirmation.textContent = message;
+  confirmation.classList.add("show");
+
+  // FADE OUT AFTER 2 SECONDS
+  setTimeout(() => {
+    confirmation.classList.remove("show");
+  }, 2000);
+}
 
 
 // FEATURED CARDS

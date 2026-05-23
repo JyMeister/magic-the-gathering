@@ -24,6 +24,8 @@
         <input type="text" id="search-input" placeholder="Search for cards, decks, and more...">
         <button id="search-button">Search</button>
     </section>
+    <!-- CONFIRMATION MESSAGE-->
+    <div id="confirmation-message"></div>
 
     <!-- THIS IS WHERE YOUR SEARCH RESULTS WILL APPEAR -->
      
@@ -54,6 +56,13 @@
                 <button type="submit" id="deck-submit">Create Deck</button>
             </form>
         </div>
+        <!-- CHOOSE DECK PANEL -->
+        <div id="choose-deck-container" class="deck-form-container">
+            <div id="choose-deck-panel">
+                <h2>Choose a Deck</h2>
+                <div id="deck-list"></div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -76,6 +85,123 @@
                 <p id="featured-type-3">Card type goes here.</p>
             </div>
         </div>
+    </section>
+
+    <section class="latest-decks">
+        <h2>Latest Decks</h2>
+        <div id="latest-decks-container" class="decks-container"></div>
+    </section>
+
+    <section class="latest-events">
+        <h2>Latest Events</h2>
+        <div id="latest-events-container" class="events-container"></div>
+    </section>
+
+    <section class="latest-news">
+        <h2>Latest News</h2>
+        <div id="latest-news-container" class="news-container"></div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Subscribe to our Newsletter</h2>
+        <form id="newsletter-form">
+            <input type="email" id="newsletter-email" placeholder="Enter your email..." required>
+            <button type="submit">Subscribe</button>
+        </form>
+    </section>
+
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h3>How do I start playing?</h3>
+            <p>You can start by purchasing a starter deck or a booster pack from your local game store. Then, gather some friends and have fun learning the rules together!</p>
+        </div>
+        <div class="faq-item">
+            <h3>What are the different card types?</h3>
+            <p>There are several card types including creatures, spells, enchantments, artifacts, and planeswalkers. Each type has its own unique abilities and uses in the game.</p>
+        </div>
+        <div class="faq-item">
+            <h3>How do I build a deck?</h3>
+            <p>A standard deck consists of at least 60 cards. You can choose cards based on your preferred playstyle, colors, and strategies. Don't forget to include lands to generate mana!</p>
+        </div>
+    </section>
+
+    <section class="upcoming-releases">
+        <h2>Upcoming Releases</h2>
+        <div class="release-list">
+            <div class="release">
+                <h3>Set Name 1</h3>
+                <p>Release Date: January 1, 2025</p>
+            </div>
+            <div class="release">
+                <h3>Set Name 2</h3>
+                <p>Release Date: February 1, 2025</p>
+            </div>
+            <div class="release">
+                <h3>Set Name 3</h3>
+                <p>Release Date: March 1, 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="top-players">
+        <h2>Top Players</h2>
+        <div class="player-list">
+            <div class="player">
+                <h3>Player 1</h3>
+                <p>Rank: #1</p>
+            </div>
+            <div class="player">
+                <h3>Player 2</h3>
+                <p>Rank: #2</p>
+            </div>
+            <div class="player">
+                <h3>Player 3</h3>
+                <p>Rank: #3</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="community-events">
+        <h2>Community Events</h2>
+        <div class="event-list">
+            <div class="event">
+                <h3>Event Name 1</h3>
+                <p>Date: January 15, 2025</p>
+            </div>
+            <div class="event">
+                <h3>Event Name 2</h3>
+                <p>Date: February 15, 2025</p>
+            </div>
+            <div class="event">
+                <h3>Event Name 3</h3>
+                <p>Date: March 15, 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="test-play">
+        <h2>Test Play with AI</h2>
+        <p>Try out your decks against our AI opponent to see how they perform in battle!</p>
+        <button id="test-play-button">Start Test Play</button>
+    </section>
+
+    <section class="deck-builder">
+        <h2>Deck Builder</h2>
+        <p>Use our deck builder tool to create and customize your own decks with ease.</p>
+        <button id="deck-builder-button">Open Deck Builder</button>
+    </section>
+
+    <section class="trading">
+        <h2>Card Trading</h2>
+        <p>Connect with other players to trade cards and complete your collection.</p>
+        <button id="trading-button">Go to Trading</button>
+    </section>
+
+    <section class="forums">
+        <h2>Community Forums</h2>
+        <p>Join the discussion with other Magic: The Gathering players in our community forums.</p>
+        <button id="forums-button">Visit Forums</button>
     </section>
 
     <section class="hero">
