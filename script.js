@@ -91,25 +91,19 @@ function displayCard(card) {
       }, 300);
       addBtn.style.transition = "opacity 0.3s ease";
       createBtn.style.display = "none";
+      chooseDeckBtn.style.display = "none";
       cycleComplete = false; // RESETS THE CYCLE FLAG
     } else {
       // CYCLE NOT COMPLETE YET JUST RESET NORMALLY
       addBtn.style.display = "block";
       addBtn.style.opacity = "1";
       createBtn.style.display = "none";
+      chooseDeckBtn.style.display = "none";
     }
   });
 
 
 
-// CHOOSE EXISTING DECK TO ADD CARD TO
-async function chooseDeck() {
-  // FETCH DECKS FROM LOCAL STORAGE OR API
-  const decks = JSON.parse(localStorage.getItem("decks")) || [];
-  // DISPLAY DECK SELECTION UI (THIS IS JUST A PLACEHOLDER)
-  const deckNames = decks.map(deck => deck.name).join("\n");
-  const selectDeck = prompt(`Select a deck to add ${card.name}:\n${deckNames}`);
-}
 
 
 
@@ -129,6 +123,7 @@ createBtn.addEventListener("click", () => {
   // HIDE CREATE DECK AND ADD TO DECK, SHOW BACK BUTTON
   createBtn.style.display = "none";
   addBtn.style.display = "none";
+  chooseDeckBtn.style.display = "none";
   backBtn.style.display = "block";
 });
 
@@ -214,16 +209,17 @@ backBtn.addEventListener("click", () => {
   resultCard.classList.remove("form-open");
 
   // RESET BUTTONS
+  backBtn.style.display = "none";
   createBtn.style.display = "none";
   chooseDeckBtn.style.display = "none";
   addBtn.style.display = "block";
   addBtn.style.opacity = "1";
-  backBtn.style.display = "none";
   cycleComplete = false;
   
   // RESET CYCLE
   cycleComplete = false;
 });
+}
 
 // HANDLE FORM SUBMISSION
 const deckFormEl = document.getElementById("deck-form");
@@ -238,52 +234,47 @@ deckFormEl.addEventListener("submit", (event) => {
     selectedColors.push(checkbox.value);
   });
 
-  // VALIDATE AT LEAST ONE COLOR IS SELECTED
   if (selectedColors.length === 0) {
     alert("Please select at least one color.");
     return;
   }
 
- // SAVE THE DECK
-const newDeck = {
-  name: deckName,
-  subname: deckSubname,
-  colors: selectedColors,
-  cards: []
-};
+  const newDeck = {
+    name: deckName,
+    subname: deckSubname,
+    colors: selectedColors,
+    cards: []
+  };
 
-// GET EXISTING DECKS FROM LOCALSTORAGE OR START WITH EMPTY ARRAY
-const existingDecks = JSON.parse(localStorage.getItem("decks")) || [];
+  const existingDecks = JSON.parse(localStorage.getItem("decks")) || [];
+  existingDecks.push(newDeck);
+  localStorage.setItem("decks", JSON.stringify(existingDecks));
 
-// ADD NEW DECK TO THE ARRAY
-existingDecks.push(newDeck);
+  console.log("Deck Saved:", newDeck);
+  console.log("All Decks:", existingDecks);
 
-// SAVE BACK TO LOCALSTORAGE
-localStorage.setItem("decks", JSON.stringify(existingDecks));
+  // GRAB ELEMENTS FRESH SINCE WE ARE OUTSIDE displayCard
+  const addBtnEl = document.getElementById("add-to-deck-btn");
+  const createBtnEl = document.getElementById("create-deck-btn");
+  const chooseDeckBtnEl = document.getElementById("choose-deck-btn");
+  const backBtnEl = document.getElementById("back-btn");
+  const resultCardEl = document.querySelector(".result-card");
 
-console.log("Deck Saved:", newDeck);
-console.log("All Decks:", existingDecks);
+  // RESET FORM AND CLOSE PANEL
+  deckFormEl.reset();
+  document.getElementById("results").classList.remove("slide-left");
+  document.getElementById("deck-form-container").classList.remove("active");
 
-
-// SUBMITTING THE FORM
-  deckFormEl.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    // RESET THE FORM AND SLIDE BACK
-    deckFormEl.reset();
-    document.getElementById("results").classList.remove("slide-left");
-    document.getElementById("deck-form-container").classList.remove("active");
-    resultCard.classList.remove("form-open");
-    
-    // RESET THE BUTTONS BACK TO THE ORIGINAL "Add to Deck" STATE
-    addBtn.style.display = "block";  // SHOW THE ORIGINAL BUTTON
-    addBtn.style.opacity = "1";  // RESET OPACITY IN CASE IT WAS CHANGED
-    createBtn.style.display = "none"; // HIDE 'CREATE DECK' BUTTON
-    backBtn.style.display = "none";  // HIDE 'BACK' BUTTON
-    
-    
-    cycleComplete = false; // RESET THE CYCLE FLAG
-  })})};
+  if (resultCardEl) resultCardEl.classList.remove("form-open");
+  if (backBtnEl) backBtnEl.style.display = "none";
+  if (createBtnEl) createBtnEl.style.display = "none";
+  if (chooseDeckBtnEl) chooseDeckBtnEl.style.display = "none";
+  if (addBtnEl) {
+    addBtnEl.style.display = "block";
+    addBtnEl.style.opacity = "1";
+    addBtnEl.style.transition = "none";
+  }
+});
 
 
 // SHOW CONFIRMATION MESSAGE
