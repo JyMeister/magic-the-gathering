@@ -1,5 +1,6 @@
 // GET DECKS FROM LOCALSTORAGE
 const decks = JSON.parse(localStorage.getItem("decks")) || [];
+const cards = JSON.parse(localStorage.getItem("cards")) || [];
 
 // GET THE CONTAINER WHERE DECKS WILL DISPLAY
 const decksContainer = document.getElementById("decks-container");
@@ -40,3 +41,23 @@ decksContainer.addEventListener("click", (event) => {
     location.reload();
   }
 });
+
+//not tested
+// VIEW CARDS IN A DECK
+decksContainer.addEventListener("click", (event) => {
+  if (event.target.classList.contains("view-deck-btn")) {
+    const index = event.target.getAttribute("data-index");
+    const deck = decks[index];}
+  });
+  // ADD EVENT LISTENER TO VIEW DECK BUTTONS
+  const viewDeckButtons = document.querySelectorAll(".view-deck-btn");
+
+  // REMOVE CARD FROM DECK
+  viewDeckButtons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+      const index = event.target.getAttribute("data-index");
+      const deck = decks[index];
+    })})
+  
+  // ADD EVENT LISTENER TO REMOVE CARD BUTTONS
+  const removeCardButtons = document.querySelectorAll(".remove-card-btn");
