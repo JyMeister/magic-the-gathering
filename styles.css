@@ -390,6 +390,21 @@ img {
   background-color: #c73652;
 }
 
+.view-deck-btn {
+  background-color: #4169e1;
+  margin-top: 0.5rem;
+  padding: 8px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-deck-btn:hover {
+  background-color: #2c51c0;
+}
+
 
 
 /* CHOOSE DECK PANEL - reuses deck-form-container style already defined */
@@ -471,4 +486,14 @@ img {
 
 #confirmation-message.show {
   opacity: 1;
+}
+
+/* DECK VIEW STYLES */
+
+.deck-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 2rem;
 }
