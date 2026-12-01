@@ -18,7 +18,7 @@ if (decks.length === 0) {
       <h2>${deck.name}</h2>
       ${deck.subname ? `<p class="deck-subname">${deck.subname}</p>` : ""}
       <p class="deck-colors">Colors: ${deck.colors.join(", ")}</p>
-      <p class="deck-count">Cards: ${deck.cards.length}</p>
+      <p class="deck-count" id="deck-count-${index}">Cards: ${deck.cards.length}</p>
       <button class="delete-deck-btn" data-index="${index}">Delete Deck</button>
       <button class="view-deck-btn" data-index="${index}">View Deck</button>
     `;
@@ -43,30 +43,60 @@ decksContainer.addEventListener("click", (event) => {
   }
 });
 
+// DRAW THE CARDS FOR ONE DECK
+function showDeck(index) {
+  const deck = decks[index];
+  const deckView = document.getElementById("deck-view");
+  const deckTitle = document.getElementById("deck-view-title");
+
+  deckTitle.textContent = `${deck.name} (${deck.cards.length} cards)`;
+  deckView.innerHTML = "";
+
+  deck.cards.forEach((card, cardIndex) => {
+    const wrapper = document.createElement("div");
+    wrapper.classList.add("deck-view-card");
+
+    const img = document.createElement("img");
+    img.src = card.image;
+    img.alt = card.name;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.classList.add("remove-card-btn");
+    removeBtn.textContent = "Remove";
+    removeBtn.setAttribute("data-deck", index);
+    removeBtn.setAttribute("data-card", cardIndex);
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(removeBtn);
+    deckView.appendChild(wrapper);
+  });
+}
+
+// VIEW CARDS IN A DECK
 
 // VIEW CARDS IN A DECK
 decksContainer.addEventListener("click", (event) => {
   if (event.target.classList.contains("view-deck-btn")) {
     const index = event.target.getAttribute("data-index");
-    const deck = decks[index];
-   
-    const deckView = document.getElementById("deck-view");
-    const deckTitle = document.getElementById("deck-view-title");
-
-    deckTitle.textContent = `${deck.name} (${deck.cards.length} cards)`;
-    deckView.innerHTML = "";
-
-    deck.cards.forEach((card) => {
-      const img = document.createElement("img");
-      img.src = card.image;
-      img.alt = card.name;
-      deckView.appendChild(img);
-    })
-
-
-    }
-  else {
-    deckView.innerHTML = "<p>Select a deck to view its cards.</p>";
+    showDeck(index);
   }
-  });
+});
 
+// REMOVE A CARD FROM A DECK
+document.getElementById("deck-view").addEventListener("click", (event) => {
+  if (event.target.classList.contains("remove-card-btn")) {
+    const deckIndex = event.target.getAttribute("data-deck");
+    const cardIndex = event.target.getAttribute("data-card");
+
+    // remove the card and save
+    decks[deckIndex].cards.splice(cardIndex, 1);
+    localStorage.setItem("decks", JSON.stringify(decks));
+
+    // update the "Cards: X" count in the deck box
+    document.getElementById(`deck-count-${deckIndex}`).textContent =
+      `Cards: ${decks[deckIndex].cards.length}`;
+
+    // redraw the cards so the numbers on the buttons stay correct
+    showDeck(deckIndex);
+  }
+});
