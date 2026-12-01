@@ -1,5 +1,21 @@
 // GET DECKS FROM LOCALSTORAGE
 const decks = JSON.parse(localStorage.getItem("decks")) || [];
+
+const manaSymbols = {
+  white: "W",
+  blue: "U",
+  black: "B",
+  red: "R",
+  green: "G",
+}
+    // TURN A LIST OF COLORS INTO A STRING OF MANA SYMBOLS
+    function colorSymbols(colors) {
+      return colors.map((color) => {
+        const letter = manaSymbols[color];
+        return `<img class="mana-symbol" src="https://svgs.scryfall.io/card-symbols/${letter}.svg" alt="${color}">`;
+      }).join("");
+    }
+
 const cards = JSON.parse(localStorage.getItem("cards")) || [];
 
 // GET THE CONTAINER WHERE DECKS WILL DISPLAY
@@ -17,7 +33,7 @@ if (decks.length === 0) {
     deckCard.innerHTML = `
       <h2>${deck.name}</h2>
       ${deck.subname ? `<p class="deck-subname">${deck.subname}</p>` : ""}
-      <p class="deck-colors">Colors: ${deck.colors.join(", ")}</p>
+      <p class="deck-colors">${colorSymbols(deck.colors)}</p>
       <p class="deck-count" id="deck-count-${index}">Cards: ${deck.cards.length}</p>
       <button class="delete-deck-btn" data-index="${index}">Delete Deck</button>
       <button class="view-deck-btn" data-index="${index}">View Deck</button>
