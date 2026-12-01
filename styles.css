@@ -1,3 +1,5 @@
+/* UNIVERCAL STYLES */
+
 @font-face {
   font-family: 'MedievalSharp';
   src: url('fonts/CinzelMedievalSharp/MedievalSharp/MedievalSharp-Regular.ttf');
@@ -50,6 +52,8 @@ h1, h2, h3 {
 .navbar a:hover {
   color: #8b0017;
 }
+
+/* HOME PAGE STYLES */
 
 .search {
   display: flex;

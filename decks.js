@@ -62,7 +62,7 @@ decksContainer.addEventListener("click", (event) => {
 // DRAW THE CARDS FOR ONE DECK
 function showDeck(index) {
   const deck = decks[index];
-  const deckView = document.getElementById("deck-view");
+  const deckView = document.getElementById("deck-results");
   const deckTitle = document.getElementById("deck-view-title");
 
   deckTitle.textContent = `${deck.name} (${deck.cards.length} cards)`;
@@ -99,7 +99,7 @@ decksContainer.addEventListener("click", (event) => {
 });
 
 // REMOVE A CARD FROM A DECK
-document.getElementById("deck-view").addEventListener("click", (event) => {
+document.getElementById("deck-results").addEventListener("click", (event) => {
   if (event.target.classList.contains("remove-card-btn")) {
     const deckIndex = event.target.getAttribute("data-deck");
     const cardIndex = event.target.getAttribute("data-card");
@@ -116,3 +116,4 @@ document.getElementById("deck-view").addEventListener("click", (event) => {
     showDeck(deckIndex);
   }
 });
+

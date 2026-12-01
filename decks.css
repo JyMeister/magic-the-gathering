@@ -183,91 +183,26 @@ h1, h2, h3 {
 }
 
 
-
-/* CHOOSE DECK PANEL - reuses deck-form-container style already defined */
-#choose-deck-panel {
-  background-color: #16213e;
-  padding: 1.5rem;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 300px;
-}
-
-#choose-deck-panel h2 {
-  font-size: 20px;
-  text-align: center;
-  font-family: 'MedievalSharp', serif;
-}
-
-/* INDIVIDUAL DECK ITEMS IN THE LIST */
-#deck-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.deck-list-item {
-  padding: 10px 15px;
-  background-color: #1a1a2e;
-  border: 1px solid #444444;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  color: #ffffff;
-  transition: background-color 0.2s ease;
-}
-
-.deck-list-item:hover {
-  background-color: #e94560;
-  border-color: #e94560;
-}
-
 /* NO DECKS MESSAGE */
+
 .no-decks-message {
   font-size: 14px;
   color: #aaaaaa;
   text-align: center;
 }
 
-/* CHOOSE DECK BUTTON IN OVERLAY */
-.choose-deck-button {
-  display: none;
-  padding: 10px 20px;
-  background-color: #4169e1;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  opacity: 0;
-  animation: fadeIn 0.3s ease forwards;
-}
 
-.choose-deck-button:hover {
-  background-color: #2851c7;
-}
-
-/* CONFIRMATION MESSAGE */
-#confirmation-message {
-  text-align: center;
-  font-size: 16px;
-  font-family: 'Cinzel', serif;
-  color: #4CAF50;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  padding: 0.5rem;
-  min-height: 30px;
-}
-
-#confirmation-message.show {
-  opacity: 1;
-}
 
 /* DECK VIEW STYLES */
 
-.deck-view {
+.deck-viewer {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #16213e;
+  border-radius: 8px;
+}
+
+.deck-results {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -307,4 +242,10 @@ img {
   border-radius: 0;
   margin: 0 2px;
   vertical-align: middle;
+}
+
+h2 {
+    font-size: 20px;
+    text-align: center;
+    padding: 0.5rem 0 0 0;
 }
